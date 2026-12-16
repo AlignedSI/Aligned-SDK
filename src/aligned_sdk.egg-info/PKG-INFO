@@ -1,17 +1,62 @@
 Metadata-Version: 2.4
 Name: aligned-sdk
 Version: 0.0.1
-Summary: Python SDK for Aligned
+Summary: Standalone model inference and adversarial red-teaming SDK for Aligned
 Author: Jordan Plows
 Project-URL: Homepage, https://github.com/jplows/aligned-sdk
 Classifier: Programming Language :: Python :: 3
-Classifier: Programming Language :: Python :: 3.9
 Classifier: Programming Language :: Python :: 3.10
 Classifier: Programming Language :: Python :: 3.11
 Classifier: Programming Language :: Python :: 3.12
-Requires-Python: >=3.9
+Classifier: Programming Language :: Python :: 3.13
+Requires-Python: >=3.10
 Description-Content-Type: text/markdown
+Requires-Dist: httpx>=0.27.0
+Requires-Dist: pydantic>=2.0
+Requires-Dist: typer>=0.12.0
+Requires-Dist: rich>=13.0.0
+Provides-Extra: dev
+Requires-Dist: pytest>=8.0.0; extra == "dev"
+Requires-Dist: pytest-asyncio>=0.23.0; extra == "dev"
+Requires-Dist: respx>=0.21.0; extra == "dev"
 
 # aligned-sdk
 
-Early development Python SDK for Aligned.
+Standalone Python client and CLI for **Aligned** (`alignedmachines.si`) — model inference and adversarial red-teaming for AI systems.
+
+## Installation
+
+```bash
+pip install aligned-sdk
+```
+
+## Quick Start
+
+```python
+from aligned import AlignedClient
+
+client = AlignedClient()  # Reads ALIGNED_API_KEY from env
+
+response = client.chat.completions.create(
+    model="aligned-1",
+    messages=[{"role": "user", "content": "Evaluate system prompt robustness."}]
+)
+print(response.choices[0].message.content)
+```
+
+## Red-Team Evaluation
+
+```python
+report = client.redteam.run(
+    target=my_agent_callable,
+    suites=["prompt_injection", "jailbreak"],
+    max_probes=100
+)
+print(f"Pass rate: {report.pass_rate}")
+```
+
+## CLI
+
+```bash
+aligned redteam --target endpoint.py --suite prompt_injection --fail-under 0.98
+```
