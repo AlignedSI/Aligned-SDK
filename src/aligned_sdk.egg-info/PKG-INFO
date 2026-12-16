@@ -1,6 +1,6 @@
 Metadata-Version: 2.4
 Name: aligned-sdk
-Version: 0.0.1
+Version: 0.0.2
 Summary: Standalone model inference and adversarial red-teaming SDK for Aligned
 Author: Jordan Plows
 Project-URL: Homepage, https://github.com/jplows/aligned-sdk
