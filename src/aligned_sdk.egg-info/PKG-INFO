@@ -1,0 +1,17 @@
+Metadata-Version: 2.4
+Name: aligned-sdk
+Version: 0.0.1
+Summary: Python SDK for Aligned
+Author: Jordan Plows
+Project-URL: Homepage, https://github.com/jplows/aligned-sdk
+Classifier: Programming Language :: Python :: 3
+Classifier: Programming Language :: Python :: 3.9
+Classifier: Programming Language :: Python :: 3.10
+Classifier: Programming Language :: Python :: 3.11
+Classifier: Programming Language :: Python :: 3.12
+Requires-Python: >=3.9
+Description-Content-Type: text/markdown
+
+# aligned-sdk
+
+Early development Python SDK for Aligned.
